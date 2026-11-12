@@ -9,6 +9,7 @@ import '../../core/data_source/local_data/preferences_manager.dart';
 
 class ProfileController with ChangeNotifier, SafeNotifyMixin {
   String? userImage;
+  late String userName;
   XFile? selectedImage;
 
   void init() {
@@ -25,6 +26,7 @@ class ProfileController with ChangeNotifier, SafeNotifyMixin {
 
   void loadData() {
     userImage = PreferencesManager().getString("userImage");
+    userName = PreferencesManager().getString("user_name") ?? "";
   }
 
   Future<void> pickImage(ImageSource source) async {

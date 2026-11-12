@@ -29,33 +29,43 @@ class ProfileScreen extends StatelessWidget {
                 children: [
                   SizedBox(height: AppSizes.h28),
                   Center(
-                    child: Stack(
-                      alignment: Alignment.bottomRight,
+                    child: Column(
                       children: [
-                        CircleAvatar(
-                          backgroundImage: userImage == null
-                              ? AssetImage('assets/images/person.png')
-                              : FileImage(File(userImage)),
-                          radius: AppSizes.r60,
-                          backgroundColor: Colors.transparent,
-                        ),
-                        GestureDetector(
-                          onTap: () => _showImageSourceDialog(context),
-                          child: Container(
-                            height: AppSizes.h45,
-                            width: AppSizes.w45,
-                            decoration: BoxDecoration(
-                              color: Color(0xFFFFFFFF),
-                              borderRadius: BorderRadius.circular(
-                                AppSizes.r100,
+                        Stack(
+                          alignment: Alignment.bottomRight,
+                          children: [
+                            CircleAvatar(
+                              backgroundImage: userImage == null
+                                  ? AssetImage('assets/images/person.png')
+                                  : FileImage(File(userImage)),
+                              radius: AppSizes.r60,
+                              backgroundColor: Colors.transparent,
+                            ),
+                            GestureDetector(
+                              onTap: () => _showImageSourceDialog(context),
+                              child: Container(
+                                height: AppSizes.h45,
+                                width: AppSizes.w45,
+                                decoration: BoxDecoration(
+                                  color: Color(0xFFFFFFFF),
+                                  borderRadius: BorderRadius.circular(
+                                    AppSizes.r100,
+                                  ),
+                                ),
+                                child: Icon(Icons.camera_alt_outlined),
                               ),
                             ),
-                            child: Icon(Icons.camera_alt_outlined),
-                          ),
+                          ],
+                        ),
+                        SizedBox(height: AppSizes.h8),
+                        Text(
+                          controller.userName,
+                          style: Theme.of(context).textTheme.labelLarge,
                         ),
                       ],
                     ),
                   ),
+
                   SizedBox(height: AppSizes.h48),
                   _buildListTile(
                     path: 'assets/images/personal_info.svg',

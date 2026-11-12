@@ -39,108 +39,114 @@ class LoginScreen extends StatelessWidget {
         ),
         child: Padding(
           padding: EdgeInsets.all(AppSizes.w16),
+
           child: Form(
             key: _formKey,
-
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                Center(
-                  child: Image.asset(
-                    "assets/images/logo.png",
-                    height: AppSizes.h45,
-                  ),
-                ),
-                SizedBox(height: AppSizes.h24),
-                Text(
-                  "Welcome to Newts",
-                  style: TextStyle(
-                    fontWeight: FontWeight.w700,
-                    fontSize: AppSizes.sp20,
-                  ),
-                ),
-                SizedBox(height: AppSizes.h16),
-                CustomTextFormField(
-                  hintText: 'usama@gmail.com',
-                  controller: emailController,
-                  title: 'Email',
-                  validator: (String? value) {
-                    if (value == null || value.isEmpty) {
-                      return "Please Enter Email";
-                    } else {
-                      if (!isValidEmail(value)) {
-                        return "Please Enter Valid Email";
-                      }
-                    }
-                  },
-                ),
-                SizedBox(height: AppSizes.h12),
-                CustomTextFormField(
-                  hintText: '*************',
-                  controller: passwordController,
-                  title: 'Password',
-                  obscureText: true,
-                  validator: (String? value) {
-                    if (value == null || value.isEmpty) {
-                      return "Please Enter Password";
-                    }
-                    // else {
-                    //   if (!isValidPassword(value)) {
-                    //     return "Please Enter Valid Password";
-                    //   }
-                    // }
-                  },
-                ),
-                SizedBox(height: AppSizes.h20),
-                SizedBox(
-                  width: double.infinity,
-                  height: AppSizes.h48,
-                  child: ElevatedButton(
-                    onPressed: () {
-                      if (_formKey.currentState!.validate()) {
-                        Navigator.pushReplacement(
-                          context,
-                          MaterialPageRoute(builder: (context) => HomeScreen()),
-                        );
-                      }
-                    },
-                    child: Text("Sign In"),
-                  ),
-                ),
-                SizedBox(height: AppSizes.h35),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: <Widget>[
-                    Text(
-                      "Don’t have an account ?",
-                      style: TextStyle(
-                        fontSize: AppSizes.sp14,
-                        fontWeight: FontWeight.w400,
-                      ),
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                return SingleChildScrollView(
+                  child: ConstrainedBox(
+                    constraints: BoxConstraints(
+                      minHeight: constraints.maxHeight,
                     ),
-                    SizedBox(width: AppSizes.w8),
-                    GestureDetector(
-                      onTap: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) => RegisterScreen(),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: <Widget>[
+                        Center(
+                          child: Image.asset(
+                            "assets/images/logo.png",
+                            height: AppSizes.h45,
                           ),
-                        );
-                      },
-                      child: Text(
-                        "Sign Up",
-                        style: TextStyle(
-                          fontSize: AppSizes.sp14,
-                          fontWeight: FontWeight.w400,
-                          color: Theme.of(context).primaryColor,
                         ),
-                      ),
+                        SizedBox(height: AppSizes.h24),
+                        Text(
+                          "Welcome to Newts",
+                          style: Theme.of(context).textTheme.displaySmall,
+                        ),
+                        SizedBox(height: AppSizes.h16),
+                        CustomTextFormField(
+                          hintText: 'usama@gmail.com',
+                          controller: emailController,
+                          title: 'Email',
+                          validator: (String? value) {
+                            if (value == null || value.isEmpty) {
+                              return "Please Enter Email";
+                            } else {
+                              if (!isValidEmail(value)) {
+                                return "Please Enter Valid Email";
+                              }
+                            }
+                          },
+                        ),
+                        SizedBox(height: AppSizes.h12),
+                        CustomTextFormField(
+                          hintText: '*************',
+                          controller: passwordController,
+                          title: 'Password',
+                          obscureText: true,
+                          validator: (String? value) {
+                            if (value == null || value.isEmpty) {
+                              return "Please Enter Password";
+                            }
+                            // else {
+                            //   if (!isValidPassword(value)) {
+                            //     return "Please Enter Valid Password";
+                            //   }
+                            // }
+                          },
+                        ),
+                        SizedBox(height: AppSizes.h20),
+                        SizedBox(
+                          width: double.infinity,
+                          height: AppSizes.h48,
+                          child: ElevatedButton(
+                            onPressed: () {
+                              if (_formKey.currentState!.validate()) {
+                                Navigator.pushReplacement(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (context) => HomeScreen(),
+                                  ),
+                                );
+                              }
+                            },
+                            child: Text("Sign In"),
+                          ),
+                        ),
+                        SizedBox(height: AppSizes.h35),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: <Widget>[
+                            Text(
+                              "Don’t have an account ?",
+                              style: Theme.of(context).textTheme.titleLarge,
+                            ),
+                            SizedBox(width: AppSizes.w8),
+                            GestureDetector(
+                              onTap: () {
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (context) => RegisterScreen(),
+                                  ),
+                                );
+                              },
+                              child: Text(
+                                "Sign Up",
+                                style: Theme.of(context).textTheme.titleLarge!
+                                    .copyWith(
+                                      color: Theme.of(context).primaryColor,
+                                    ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
                     ),
-                  ],
-                ),
-              ],
+                  ),
+                );
+              },
             ),
           ),
         ),

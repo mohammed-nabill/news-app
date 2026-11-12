@@ -35,11 +35,13 @@ class _CustomTextFormFieldState extends State<CustomTextFormField> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(widget.title, style: Theme.of(context).textTheme.bodyMedium),
+        Text(widget.title, style: Theme.of(context).textTheme.titleMedium),
         SizedBox(height: AppSizes.h8),
         TextFormField(
           maxLines: widget.maxLines,
-          style: Theme.of(context).textTheme.labelMedium,
+          style: Theme.of(
+            context,
+          ).textTheme.titleMedium!.copyWith(color: Color(0xFF363636)),
           controller: widget.controller,
           obscureText: !isVisible && widget.obscureText,
           validator: widget.validator != null

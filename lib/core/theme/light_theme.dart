@@ -67,11 +67,11 @@ ThemeData lightTheme = ThemeData(
   // ),
   //
   textTheme: TextTheme(
-    //   displaySmall: TextStyle(
-    //     fontWeight: FontWeight.w400,
-    //     fontSize: 24,
-    //     color: Color(0xFF161F1B),
-    //   ),
+    displaySmall: TextStyle(
+      color: Color(0xFF363636),
+      fontWeight: FontWeight.w700,
+      fontSize: AppSizes.sp20,
+    ),
     //   displayLarge: TextStyle(
     //     color: Color(0xFF161F1B),
     //     fontSize: 32,
@@ -112,14 +112,18 @@ ThemeData lightTheme = ThemeData(
       fontSize: AppSizes.sp14,
       fontWeight: FontWeight.w400,
     ),
+
+    labelLarge: TextStyle(
+      color: Color(0xFF161F1B),
+      fontSize: AppSizes.sp16,
+      fontWeight: FontWeight.w400,
+    ),
+    titleLarge: TextStyle(
+      color: Color(0xFF141414),
+      fontSize: AppSizes.sp14,
+      fontWeight: FontWeight.w400,
+    ),
   ),
-  //   labelLarge: TextStyle(
-  //     color: Color(0xFF161F1B),
-  //     fontSize: 20,
-  //     fontWeight: FontWeight.w400,
-  //   ),
-  //   titleLarge: TextStyle(color: Colors.black, fontSize: 24),
-  // ),
   inputDecorationTheme: InputDecorationThemeData(
     filled: true,
     fillColor: Color(0xFFFFFFFF),
