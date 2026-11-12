@@ -9,6 +9,7 @@ class AppSizes {
   static final double h10 = 10.h;
   static final double h12 = 12.h;
   static final double h16 = 16.h;
+  static final double h18 = 18.h;
   static final double h20 = 20.h;
   static final double h22 = 22.h;
   static final double h24 = 24.h;
@@ -69,6 +70,7 @@ class AppSizes {
   /// radius
   static final double r4 = 4.r;
   static final double r12 = 12.r;
+  static final double r15 = 15.r;
   static final double r16 = 16.r;
   static final double r20 = 20.r;
   static final double r24 = 24.r;

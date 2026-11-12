@@ -16,12 +16,11 @@ class NewsRepository {
         .toList();
   }
 
-  Future<List<NewsArticleModel>> getEverything() async {
+  Future<List<NewsArticleModel>> getEverything({String? query = "news"}) async {
     Map<String, dynamic> result = await apiServices.get(
       ApiConfig.everything,
-      params: {"q": "news"},
+      params: {"q": query},
     );
-
     return (result["articles"] as List)
         .map((e) => NewsArticleModel.fromMap(e))
         .toList();

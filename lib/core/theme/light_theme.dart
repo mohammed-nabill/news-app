@@ -107,6 +107,11 @@ ThemeData lightTheme = ThemeData(
       fontSize: AppSizes.sp16,
       fontWeight: FontWeight.w400,
     ),
+    labelSmall: TextStyle(
+      color: Color(0xFF161F1B),
+      fontSize: AppSizes.sp14,
+      fontWeight: FontWeight.w400,
+    ),
   ),
   //   labelLarge: TextStyle(
   //     color: Color(0xFF161F1B),
@@ -148,12 +153,13 @@ ThemeData lightTheme = ThemeData(
   // ),
   //
   // iconTheme: IconThemeData(color: Color(0xFF161F1B)),
-  // listTileTheme: ListTileThemeData(
-  //   titleTextStyle: TextStyle(
-  //     color: Color(0xFF161F1B),
-  //     fontWeight: FontWeight.w400,
-  //     fontSize: 16,
-  //   ),
+  listTileTheme: ListTileThemeData(
+    titleTextStyle: TextStyle(
+      color: Color(0xFF161F1B),
+      fontWeight: FontWeight.w400,
+      fontSize: 16,
+    ),
+  ),
   // ),
   // textSelectionTheme: TextSelectionThemeData(
   //   cursorColor: Colors.black,
