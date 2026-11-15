@@ -3,6 +3,7 @@ import 'package:news_app/features/search/search_controller.dart';
 import 'package:provider/provider.dart';
 
 import '../../core/constants/app_sizes.dart';
+import '../details/news_details_screen.dart';
 
 class SearchScreen extends StatelessWidget {
   const SearchScreen({super.key});
@@ -50,7 +51,15 @@ class SearchScreen extends StatelessWidget {
                         itemBuilder: (context, index) {
                           final model = controller.newsEverythingList[index];
                           return ListTile(
-                            onTap: () {},
+                            onTap: () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) =>
+                                      NewsDetailsScreen(model: model),
+                                ),
+                              );
+                            },
                             leading: Icon(Icons.search, size: AppSizes.r20),
                             title: Text(
                               model.title,

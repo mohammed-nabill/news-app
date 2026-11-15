@@ -72,11 +72,11 @@ ThemeData lightTheme = ThemeData(
       fontWeight: FontWeight.w700,
       fontSize: AppSizes.sp20,
     ),
-    //   displayLarge: TextStyle(
-    //     color: Color(0xFF161F1B),
-    //     fontSize: 32,
-    //     fontWeight: FontWeight.w400,
-    //   ),
+    displayLarge: TextStyle(
+      color: Color(0xFF141414),
+      fontSize: 20,
+      fontWeight: FontWeight.w700,
+    ),
     bodyLarge: TextStyle(),
     bodyMedium: TextStyle(
       color: Color(0xFFFFFCFC),
