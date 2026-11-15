@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:country_picker/country_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:news_app/features/auth/login_screen.dart';
@@ -9,6 +10,7 @@ import 'package:provider/provider.dart';
 import '../../core/constants/app_sizes.dart';
 import '../../core/data_source/local_data/preferences_manager.dart';
 import '../../core/widgets/custom_svg_picture.dart';
+import 'bottom_sheet/profile_info_bottom_sheet.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -70,7 +72,18 @@ class ProfileScreen extends StatelessWidget {
                   _buildListTile(
                     path: 'assets/images/personal_info.svg',
                     title: 'Personal Info',
-                    onTap: () {},
+                    onTap: () {
+                      showModalBottomSheet(
+                        backgroundColor: Colors.transparent,
+                        isScrollControlled: true,
+                        context: context,
+                        builder: (context) {
+                          return ProfileInfoBottomSheet();
+                        },
+                      ).then((value) {
+                        controller.loadData();
+                      });
+                    },
                   ),
                   _buildListTile(
                     path: 'assets/images/language.svg',
@@ -79,8 +92,19 @@ class ProfileScreen extends StatelessWidget {
                   ),
                   _buildListTile(
                     path: 'assets/images/country.svg',
-                    title: 'Country',
-                    onTap: () {},
+                    title: controller.countryName ?? 'Country',
+                    onTap: () {
+                      showCountryPicker(
+                        countryListTheme: CountryListThemeData(
+                          textStyle: Theme.of(context).textTheme.titleMedium,
+                        ),
+
+                        context: context,
+                        onSelect: (Country country) {
+                          controller.saveCountry(country);
+                        },
+                      );
+                    },
                   ),
                   _buildListTile(
                     path: 'assets/images/terms_conditions.svg',

@@ -69,7 +69,7 @@ class RegisterScreen extends StatelessWidget {
                         ),
                         SizedBox(height: AppSizes.h16),
                         CustomTextFormField(
-                          hintText: 'usama@gmail.com',
+                          hintText: 'ahmed@gmail.com',
                           controller: emailController,
                           title: 'Email',
                           validator: (String? value) {
@@ -116,6 +116,10 @@ class RegisterScreen extends StatelessWidget {
                                 await PreferencesManager().setString(
                                   "user_name",
                                   userNameController.text,
+                                );
+                                await PreferencesManager().setString(
+                                  "email",
+                                  emailController.text,
                                 );
                                 Navigator.pushAndRemoveUntil(
                                   context,
