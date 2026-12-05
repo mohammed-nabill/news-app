@@ -1,14 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:news_app/features/main/main_screen.dart';
+import 'package:news_app/core/data_source/local_data/user_repository.dart';
+import 'package:news_app/features/splash/splash_screen.dart';
 
 import 'core/data_source/local_data/preferences_manager.dart';
 import 'core/theme/light_theme.dart';
 
 Future<void> main() async {
-  await ScreenUtil.ensureScreenSize();
   WidgetsFlutterBinding.ensureInitialized();
+  await ScreenUtil.ensureScreenSize();
   await PreferencesManager().init();
+  await UserRepository().init();
 
   runApp(const MyApp());
 }
@@ -26,7 +28,7 @@ class MyApp extends StatelessWidget {
           debugShowCheckedModeBanner: false,
           title: 'news app',
           theme: lightTheme,
-          home: MainScreen(),
+          home: SplashScreen(),
         );
       },
     );

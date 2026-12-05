@@ -3,6 +3,7 @@ import 'package:news_app/features/main/main_screen.dart';
 
 import '../../core/constants/app_sizes.dart';
 import '../../core/data_source/local_data/preferences_manager.dart';
+import '../../core/data_source/local_data/user_repository.dart';
 import '../../core/widgets/custom_text_form_field.dart';
 
 class RegisterScreen extends StatelessWidget {
@@ -112,36 +113,66 @@ class RegisterScreen extends StatelessWidget {
                           height: AppSizes.h48,
                           child: ElevatedButton(
                             onPressed: () async {
-                              if (_formKey.currentState!.validate()) {
-                                await PreferencesManager().setString(
-                                  "user_name",
-                                  userNameController.text,
-                                );
-                                await PreferencesManager().setString(
-                                  "email",
-                                  emailController.text,
-                                );
-                                Navigator.pushAndRemoveUntil(
-                                  context,
-                                  MaterialPageRoute(
-                                    builder: (context) => MainScreen(),
-                                  ),
-                                  (route) => false,
-                                );
+                              if (_formKey.currentState?.validate() ?? false) {
+                                final String? loginError =
+                                    await UserRepository().signUpUser(
+                                      name: userNameController.text,
+                                      email: emailController.text,
+                                      password: passwordController.text,
+                                    );
+                                if (!context.mounted) return;
+                                if (loginError != null) {
+                                  // Handle sign-up error
+                                  showDialog(
+                                    context: context,
+                                    builder: (context) => AlertDialog(
+                                      title: Text("Sign Up Error"),
+                                      content: Text(
+                                        loginError,
+                                        style: Theme.of(
+                                          context,
+                                        ).textTheme.titleMedium,
+                                      ),
+                                      actions: [
+                                        TextButton(
+                                          onPressed: () {
+                                            Navigator.of(context).pop();
+                                          },
+                                          child: Text("OK"),
+                                        ),
+                                      ],
+                                    ),
+                                  );
+                                } else {
+                                  // Sign-up successful
+                                  await PreferencesManager().setBool(
+                                    "is_logged_in",
+                                    true,
+                                  );
+                                  if (!context.mounted) return;
+                                  Navigator.pushAndRemoveUntil(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (context) => MainScreen(),
+                                    ),
+                                    (route) => false,
+                                  );
+                                }
                               }
                             },
                             child: Text("Sign Up"),
                           ),
                         ),
                         SizedBox(height: AppSizes.h35),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
+                        Wrap(
+                          alignment: WrapAlignment.center,
+                          crossAxisAlignment: WrapCrossAlignment.center,
+                          spacing: AppSizes.w8,
                           children: <Widget>[
                             Text(
                               "Have an account ?",
                               style: Theme.of(context).textTheme.titleLarge,
                             ),
-                            SizedBox(width: AppSizes.w8),
                             GestureDetector(
                               onTap: () {
                                 Navigator.pop(context);

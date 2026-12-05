@@ -11,8 +11,9 @@ import '../../core/data_source/local_data/preferences_manager.dart';
 class OnboardingScreen extends StatelessWidget {
   const OnboardingScreen({super.key});
 
-  _onFinish(BuildContext context) async {
+  Future<void> _onFinish(BuildContext context) async {
     await PreferencesManager().setBool("onboarding_complete", true);
+    if (!context.mounted) return;
     Navigator.pushReplacement(
       context,
       MaterialPageRoute(builder: (context) => LoginScreen()),
@@ -36,13 +37,7 @@ class OnboardingScreen extends StatelessWidget {
                       ? Align(
                           alignment: AlignmentGeometry.centerRight,
                           child: TextButton(
-                            onPressed: () {
-                              value.pageController.animateToPage(
-                                OnboardingModel.onboardingList.length - 1,
-                                duration: Duration(milliseconds: 400),
-                                curve: Curves.easeInOut,
-                              );
-                            },
+                            onPressed: value.skipToLastPage,
                             child: Text(
                               "Skip",
                               style: TextStyle(
@@ -77,14 +72,19 @@ class OnboardingScreen extends StatelessWidget {
                             OnboardingModel.onboardingList[index];
                         return Column(
                           children: [
-                            Padding(
-                              padding: EdgeInsetsGeometry.fromLTRB(
-                                AppSizes.w23,
-                                AppSizes.h24,
-                                AppSizes.w23,
-                                AppSizes.h24,
+                            Expanded(
+                              child: Padding(
+                                padding: EdgeInsetsGeometry.fromLTRB(
+                                  AppSizes.w23,
+                                  AppSizes.h24,
+                                  AppSizes.w23,
+                                  AppSizes.h24,
+                                ),
+                                child: Image.asset(
+                                  model.image,
+                                  fit: BoxFit.contain,
+                                ),
                               ),
-                              child: Image.asset(model.image),
                             ),
                             Text(
                               model.title,
@@ -109,13 +109,13 @@ class OnboardingScreen extends StatelessWidget {
                       },
                     ),
                   ),
-                  SizedBox(height: AppSizes.h24),
+                  SizedBox(height: AppSizes.h8),
                   Consumer<OnboardingController>(
                     builder:
                         (BuildContext context, OnboardingController value, _) {
                           return SmoothPageIndicator(
                             controller: controller.pageController,
-                            count: 3,
+                            count: OnboardingModel.onboardingList.length,
                             effect: WormEffect(
                               activeDotColor: Color(0xFFC53030),
                             ),
@@ -127,14 +127,11 @@ class OnboardingScreen extends StatelessWidget {
                     builder:
                         (BuildContext context, OnboardingController value, _) {
                           return ElevatedButton(
-                            onPressed: () {
+                            onPressed: () async {
                               if (!value.lastPage) {
-                                controller.pageController.nextPage(
-                                  duration: Duration(milliseconds: 300),
-                                  curve: Curves.easeInOut,
-                                );
+                                await controller.nextPage();
                               } else {
-                                _onFinish(context);
+                                await _onFinish(context);
                               }
                             },
 

@@ -41,7 +41,7 @@ class _CustomTextFormFieldState extends State<CustomTextFormField> {
           maxLines: widget.maxLines,
           style: Theme.of(
             context,
-          ).textTheme.titleMedium!.copyWith(color: Color(0xFF363636)),
+          ).textTheme.titleMedium?.copyWith(color: const Color(0xFF363636)),
           controller: widget.controller,
           obscureText: !isVisible && widget.obscureText,
           validator: widget.validator != null

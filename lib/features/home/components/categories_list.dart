@@ -61,8 +61,8 @@ class CategoriesList extends StatelessWidget {
                                         categories[index].substring(1),
                                     style: Theme.of(context)
                                         .textTheme
-                                        .titleMedium!
-                                        .copyWith(color: Color(0xFF363636)),
+                                        .titleMedium
+                                        ?.copyWith(color: Color(0xFF363636)),
                                   ),
                                   if (controller.selectedCategory ==
                                       categories[index]) ...[

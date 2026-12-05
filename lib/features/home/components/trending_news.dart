@@ -49,7 +49,10 @@ class TrendingNews extends StatelessWidget {
 
                           case RequestStatusEnum.error:
                             return Center(
-                              child: Text(controller.errorMessage!),
+                              child: Text(
+                                controller.errorMessage ??
+                                    'Unable to load trending news.',
+                              ),
                             );
 
                           case RequestStatusEnum.loaded:
@@ -84,9 +87,9 @@ class TrendingNews extends StatelessWidget {
                                         ),
                                         child: Stack(
                                           children: [
-                                            if (model.urlToImage != null)
+                                            if (model.imageUrl != null)
                                               CustomCachedNetworkImage(
-                                                imagePath: model.urlToImage!,
+                                                imagePath: model.imageUrl!,
                                                 width: AppSizes.w240,
                                                 height: AppSizes.h150,
                                               ),
@@ -132,12 +135,11 @@ class TrendingNews extends StatelessWidget {
                                                         MainAxisAlignment.start,
                                                     children: <Widget>[
                                                       CircleAvatar(
-                                                        backgroundImage:
-                                                            NetworkImage(
-                                                              model.urlToImage
-                                                                  .toString(),
-                                                            ),
                                                         radius: AppSizes.r12,
+                                                        child: Icon(
+                                                          Icons.person,
+                                                          size: AppSizes.r16,
+                                                        ),
                                                       ),
                                                       SizedBox(
                                                         width: AppSizes.w4,

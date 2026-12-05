@@ -24,7 +24,7 @@ class ProfileScreen extends StatelessWidget {
           final userImage = controller.userImage;
           return Scaffold(
             appBar: AppBar(title: Text("Profile"), centerTitle: true),
-            body: Padding(
+            body: SingleChildScrollView(
               padding: EdgeInsets.symmetric(horizontal: AppSizes.w16),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -101,7 +101,16 @@ class ProfileScreen extends StatelessWidget {
 
                         context: context,
                         onSelect: (Country country) {
-                          controller.saveCountry(country);
+                          controller.saveCountry(country).catchError((
+                            Object error,
+                          ) {
+                            if (!context.mounted) return;
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                content: Text('Could not save country: $error'),
+                              ),
+                            );
+                          });
                         },
                       );
                     },
@@ -116,6 +125,7 @@ class ProfileScreen extends StatelessWidget {
                     title: 'Logout',
                     onTap: () async {
                       await PreferencesManager().clear();
+                      if (!context.mounted) return;
                       Navigator.pushAndRemoveUntil(
                         context,
                         MaterialPageRoute(builder: (context) => LoginScreen()),
@@ -134,35 +144,52 @@ class ProfileScreen extends StatelessWidget {
     );
   }
 
-  void _showImageSourceDialog(BuildContext context) {
-    final controller = context.read<ProfileController>();
+  void _showImageSourceDialog(BuildContext parentContext) {
+    final controller = parentContext.read<ProfileController>();
     showDialog(
-      context: context,
-      builder: (context) {
+      context: parentContext,
+      builder: (dialogContext) {
         return SimpleDialog(
           title: Text(
-            "Choose Image Source",
-            style: Theme.of(context).textTheme.titleMedium,
+            'Choose Image Source',
+            style: Theme.of(dialogContext).textTheme.titleMedium,
           ),
           children: [
             SimpleDialogOption(
               onPressed: () async {
-                Navigator.pop(context);
-                await controller.pickImage(ImageSource.camera);
+                Navigator.pop(dialogContext);
+                try {
+                  await controller.pickImage(ImageSource.camera);
+                } catch (error) {
+                  if (!parentContext.mounted) return;
+                  ScaffoldMessenger.of(parentContext).showSnackBar(
+                    SnackBar(content: Text('Could not select image: $error')),
+                  );
+                }
               },
               padding: EdgeInsets.all(AppSizes.w16),
               child: Row(
                 children: [
                   Icon(Icons.camera_alt_outlined),
                   SizedBox(width: AppSizes.w8),
-                  Text("Camera", style: Theme.of(context).textTheme.titleSmall),
+                  Text(
+                    "Camera",
+                    style: Theme.of(dialogContext).textTheme.titleSmall,
+                  ),
                 ],
               ),
             ),
             SimpleDialogOption(
               onPressed: () async {
-                Navigator.pop(context);
-                await controller.pickImage(ImageSource.gallery);
+                Navigator.pop(dialogContext);
+                try {
+                  await controller.pickImage(ImageSource.gallery);
+                } catch (error) {
+                  if (!parentContext.mounted) return;
+                  ScaffoldMessenger.of(parentContext).showSnackBar(
+                    SnackBar(content: Text('Could not select image: $error')),
+                  );
+                }
               },
               padding: EdgeInsets.all(AppSizes.w16),
               child: Row(
@@ -171,7 +198,7 @@ class ProfileScreen extends StatelessWidget {
                   SizedBox(width: AppSizes.w8),
                   Text(
                     "Gallery",
-                    style: Theme.of(context).textTheme.titleSmall,
+                    style: Theme.of(dialogContext).textTheme.titleSmall,
                   ),
                 ],
               ),

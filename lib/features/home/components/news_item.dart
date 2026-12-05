@@ -31,11 +31,11 @@ class NewsItem extends StatelessWidget {
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                model.urlToImage != null
+                model.imageUrl != null
                     ? ClipRRect(
                         borderRadius: BorderRadius.circular(AppSizes.r4),
                         child: CustomCachedNetworkImage(
-                          imagePath: model.urlToImage!,
+                          imagePath: model.imageUrl!,
                         ),
                       )
                     : SizedBox(width: AppSizes.w140, height: AppSizes.h70),
@@ -56,12 +56,10 @@ class NewsItem extends StatelessWidget {
 
                       Row(
                         children: [
-                          if (model.urlToImage != null)
+                          if (model.imageUrl != null)
                             CircleAvatar(
                               radius: AppSizes.r12,
-                              backgroundImage: NetworkImage(
-                                model.urlToImage ?? "",
-                              ),
+                              child: Icon(Icons.person, size: AppSizes.r16),
                             ),
 
                           SizedBox(width: AppSizes.w4),
@@ -79,6 +77,8 @@ class NewsItem extends StatelessWidget {
                           SizedBox(width: AppSizes.w8),
                           Text(
                             model.publishedAt.formatDate(),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
                             style: Theme.of(context).textTheme.titleSmall!
                                 .copyWith(color: const Color(0xFF363636)),
                           ),

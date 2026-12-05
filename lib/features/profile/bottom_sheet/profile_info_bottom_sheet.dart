@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:news_app/core/constants/app_sizes.dart';
-import 'package:news_app/core/data_source/local_data/preferences_manager.dart';
+import 'package:news_app/core/data_source/local_data/user_repository.dart';
+import 'package:news_app/core/models/user_model.dart';
 
 import '../../../core/widgets/custom_text_form_field.dart';
 
@@ -27,19 +28,35 @@ class _ProfileInfoBottomSheetState extends State<ProfileInfoBottomSheet> {
     _loadData();
   }
 
+  @override
+  void dispose() {
+    userNameController.dispose();
+    emailController.dispose();
+    super.dispose();
+  }
+
   void _loadData() {
-    userNameController.text = PreferencesManager().getString("user_name") ?? "";
-    emailController.text = PreferencesManager().getString("email") ?? "";
+    final UserModel? user = UserRepository().getUser();
+    if (user == null) return;
+    userNameController.text = user.name;
+    emailController.text = user.email;
   }
 
   Future<void> _saveData() async {
     if (_key.currentState?.validate() ?? false) {
-      await PreferencesManager().setString(
-        "user_name",
-        userNameController.text,
-      );
-      await PreferencesManager().setString("email", emailController.text);
-      Navigator.pop(context);
+      try {
+        await UserRepository().updateUser(
+          name: userNameController.text,
+          email: emailController.text,
+        );
+        if (!mounted) return;
+        Navigator.pop(context);
+      } catch (error) {
+        if (!mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Could not save profile: $error')),
+        );
+      }
     }
   }
 
@@ -103,12 +120,7 @@ class _ProfileInfoBottomSheetState extends State<ProfileInfoBottomSheet> {
                   },
                 ),
                 SizedBox(height: AppSizes.h24),
-                ElevatedButton(
-                  onPressed: () {
-                    _saveData();
-                  },
-                  child: Text("Save"),
-                ),
+                ElevatedButton(onPressed: _saveData, child: Text("Save")),
                 SizedBox(height: AppSizes.h12),
               ],
             ),

@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:news_app/core/data_source/local_data/user_repository.dart';
 import 'package:news_app/features/auth/register_screen.dart';
-import 'package:news_app/features/home/home_screen.dart';
+import 'package:news_app/features/main/main_screen.dart';
 
 import '../../core/constants/app_sizes.dart';
+import '../../core/data_source/local_data/preferences_manager.dart';
 import '../../core/widgets/custom_text_form_field.dart';
 
 class LoginScreen extends StatelessWidget {
@@ -101,28 +103,63 @@ class LoginScreen extends StatelessWidget {
                           width: double.infinity,
                           height: AppSizes.h48,
                           child: ElevatedButton(
-                            onPressed: () {
-                              if (_formKey.currentState!.validate()) {
-                                Navigator.pushReplacement(
-                                  context,
-                                  MaterialPageRoute(
-                                    builder: (context) => HomeScreen(),
-                                  ),
-                                );
+                            onPressed: () async {
+                              if (_formKey.currentState?.validate() ?? false) {
+                                final String? loginError = UserRepository()
+                                    .loginUser(
+                                      email: emailController.text,
+                                      password: passwordController.text,
+                                    );
+                                if (loginError == null) {
+                                  await PreferencesManager().setBool(
+                                    "is_logged_in",
+                                    true,
+                                  );
+                                  if (!context.mounted) return;
+                                  Navigator.pushReplacement(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (context) => MainScreen(),
+                                    ),
+                                  );
+                                } else {
+                                  if (!context.mounted) return;
+                                  showDialog(
+                                    context: context,
+                                    builder: (context) => AlertDialog(
+                                      title: Text("Login Error"),
+                                      content: Text(
+                                        loginError,
+                                        style: Theme.of(
+                                          context,
+                                        ).textTheme.titleMedium,
+                                      ),
+                                      actions: [
+                                        TextButton(
+                                          onPressed: () {
+                                            Navigator.pop(context);
+                                          },
+                                          child: Text("OK"),
+                                        ),
+                                      ],
+                                    ),
+                                  );
+                                }
                               }
                             },
                             child: Text("Sign In"),
                           ),
                         ),
                         SizedBox(height: AppSizes.h35),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
+                        Wrap(
+                          alignment: WrapAlignment.center,
+                          crossAxisAlignment: WrapCrossAlignment.center,
+                          spacing: AppSizes.w8,
                           children: <Widget>[
                             Text(
                               "Don’t have an account ?",
                               style: Theme.of(context).textTheme.titleLarge,
                             ),
-                            SizedBox(width: AppSizes.w8),
                             GestureDetector(
                               onTap: () {
                                 Navigator.push(

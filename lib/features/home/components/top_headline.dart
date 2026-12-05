@@ -18,7 +18,11 @@ class TopHeadline extends StatelessWidget {
             return TopHeadlineShimmer();
           case RequestStatusEnum.error:
             return SliverToBoxAdapter(
-              child: Center(child: Text(controller.errorMessage!)),
+              child: Center(
+                child: Text(
+                  controller.errorMessage ?? 'Unable to load headlines.',
+                ),
+              ),
             );
           case RequestStatusEnum.loaded:
             return SliverList.builder(

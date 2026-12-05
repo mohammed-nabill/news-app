@@ -25,4 +25,10 @@ class SearchScreenController with ChangeNotifier, SafeNotifyMixin {
     }
     safeNotify();
   }
+
+  @override
+  void dispose() {
+    searchController.dispose();
+    super.dispose();
+  }
 }
