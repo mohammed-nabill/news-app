@@ -24,6 +24,7 @@ class AppSizes {
   static final double h52 = 52.h;
   static final double h56 = 56.h;
   static final double h60 = 60.h;
+  static final double h64 = 64.h;
   static final double h65 = 65.h;
   static final double h70 = 70.h;
   static final double h100 = 100.h;
@@ -52,6 +53,7 @@ class AppSizes {
   static final double w42 = 42.w;
   static final double w45 = 45.w;
   static final double w48 = 48.w;
+  static final double w70 = 70.w;
   static final double w140 = 140.w;
   static final double w170 = 170.w;
   static final double w214 = 214.w;
@@ -75,6 +77,7 @@ class AppSizes {
   static final double r20 = 20.r;
   static final double r24 = 24.r;
   static final double r30 = 30.r;
+  static final double r56 = 56.r;
   static final double r60 = 60.r;
   static final double r100 = 100.r;
 }

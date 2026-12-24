@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:news_app/core/constants/app_sizes.dart';
 import 'package:news_app/core/extensions/date_time_extension.dart';
+import 'package:news_app/features/bookmark/widgets/bookmark_action_button.dart';
 import 'package:news_app/features/home/models/news_article_model.dart';
 
 import '../../core/widgets/custome_cached_network_image.dart';
@@ -66,8 +67,8 @@ class NewsDetailsScreen extends StatelessWidget {
                     color: const Color(0xFF363636),
                   ),
                 ),
-                SizedBox(width: AppSizes.w8),
-                Icon(Icons.bookmark_border_outlined, size: AppSizes.r24),
+                SizedBox(width: AppSizes.w4),
+                BookmarkActionButton(article: model, iconSize: AppSizes.r24),
               ],
             ),
             SizedBox(height: AppSizes.h12),

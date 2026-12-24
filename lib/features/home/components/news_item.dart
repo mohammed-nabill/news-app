@@ -5,6 +5,7 @@ import 'package:news_app/core/extensions/date_time_extension.dart';
 
 import '../../../core/constants/app_sizes.dart';
 import '../../../core/widgets/custome_cached_network_image.dart';
+import '../../bookmark/widgets/bookmark_action_button.dart';
 import '../../details/news_details_screen.dart';
 import '../models/news_article_model.dart';
 
@@ -82,8 +83,7 @@ class NewsItem extends StatelessWidget {
                             style: Theme.of(context).textTheme.titleSmall!
                                 .copyWith(color: const Color(0xFF363636)),
                           ),
-                          Spacer(),
-                          Icon(Icons.bookmark_border_outlined),
+                          BookmarkActionButton(article: model),
                         ],
                       ),
                     ],

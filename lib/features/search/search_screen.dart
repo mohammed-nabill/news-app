@@ -3,6 +3,7 @@ import 'package:news_app/features/search/search_controller.dart';
 import 'package:provider/provider.dart';
 
 import '../../core/constants/app_sizes.dart';
+import '../bookmark/widgets/bookmark_action_button.dart';
 import '../details/news_details_screen.dart';
 
 class SearchScreen extends StatelessWidget {
@@ -61,6 +62,10 @@ class SearchScreen extends StatelessWidget {
                               );
                             },
                             leading: Icon(Icons.search, size: AppSizes.r20),
+                            trailing: BookmarkActionButton(
+                              article: model,
+                              iconSize: AppSizes.r20,
+                            ),
                             title: Text(
                               model.title,
                               maxLines: 1,

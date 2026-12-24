@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:news_app/core/data_source/local_data/user_repository.dart';
+import 'package:news_app/features/bookmark/bookmark_controller.dart';
+import 'package:news_app/features/bookmark/data/bookmark_repository.dart';
 import 'package:news_app/features/splash/splash_screen.dart';
+import 'package:provider/provider.dart';
 
 import 'core/data_source/local_data/preferences_manager.dart';
 import 'core/theme/light_theme.dart';
@@ -11,6 +14,7 @@ Future<void> main() async {
   await ScreenUtil.ensureScreenSize();
   await PreferencesManager().init();
   await UserRepository().init();
+  await BookmarkRepository().init();
 
   runApp(const MyApp());
 }
@@ -20,17 +24,20 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ScreenUtilInit(
-      designSize: const Size(375, 832),
-      minTextAdapt: true,
-      builder: (_, child) {
-        return MaterialApp(
-          debugShowCheckedModeBanner: false,
-          title: 'news app',
-          theme: lightTheme,
-          home: SplashScreen(),
-        );
-      },
+    return ChangeNotifierProvider<BookmarkController>(
+      create: (_) => BookmarkController()..loadBookmarks(),
+      child: ScreenUtilInit(
+        designSize: const Size(375, 832),
+        minTextAdapt: true,
+        builder: (_, child) {
+          return MaterialApp(
+            debugShowCheckedModeBanner: false,
+            title: 'news app',
+            theme: lightTheme,
+            home: SplashScreen(),
+          );
+        },
+      ),
     );
   }
 }
