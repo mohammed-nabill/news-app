@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:news_app/core/enums/request_status_enum.dart';
 import 'package:news_app/core/extensions/date_time_extension.dart';
 import 'package:news_app/features/details/news_details_screen.dart';
 import 'package:news_app/features/home/components/trending_news_shimmer.dart';
 import 'package:news_app/features/home/components/view_all.dart';
-import 'package:news_app/features/home/home_controller.dart';
-import 'package:provider/provider.dart';
 
 import '../../../core/constants/app_sizes.dart';
 import '../../../core/widgets/custome_cached_network_image.dart';
+import '../cubit/home_cubit.dart';
 
 class TrendingNews extends StatelessWidget {
   const TrendingNews({super.key});
@@ -41,16 +41,16 @@ class TrendingNews extends StatelessWidget {
                   ViewAll(title: "Trending News", onTap: () {}),
 
                   Expanded(
-                    child: Consumer<HomeController>(
-                      builder: (BuildContext context, HomeController controller, _) {
-                        switch (controller.everythingStatus) {
+                    child: BlocBuilder<HomeCubit, HomeState>(
+                      builder: (context, state) {
+                        switch (state.everythingStatus) {
                           case RequestStatusEnum.loading:
                             return TrendingNewsShimmer();
 
                           case RequestStatusEnum.error:
                             return Center(
                               child: Text(
-                                controller.errorMessage ??
+                                state.errorMessage ??
                                     'Unable to load trending news.',
                               ),
                             );
@@ -58,14 +58,13 @@ class TrendingNews extends StatelessWidget {
                           case RequestStatusEnum.loaded:
                             return ListView.builder(
                               padding: EdgeInsets.only(left: AppSizes.w8),
-                              itemCount: controller.newsEverythingList
+                              itemCount: state.newsEverythingList
                                   .take(6)
                                   .length,
                               scrollDirection: Axis.horizontal,
 
                               itemBuilder: (context, index) {
-                                final model =
-                                    controller.newsEverythingList[index];
+                                final model = state.newsEverythingList[index];
                                 return GestureDetector(
                                   onTap: () {
                                     Navigator.push(

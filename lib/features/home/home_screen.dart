@@ -1,29 +1,23 @@
 import 'package:flutter/material.dart';
-import 'package:news_app/features/home/home_controller.dart';
-import 'package:provider/provider.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'components/categories_list.dart';
 import 'components/top_headline.dart';
 import 'components/trending_news.dart';
+import 'cubit/home_cubit.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return ChangeNotifierProvider<HomeController>(
-      create: (_) => HomeController()..init(),
-      builder: (context, child) {
-        return Scaffold(
-          body: Consumer<HomeController>(
-            builder: (BuildContext context, HomeController controller, _) {
-              return CustomScrollView(
-                slivers: [TrendingNews(), CategoriesList(), TopHeadline()],
-              );
-            },
-          ),
-        );
-      },
+    return BlocProvider(
+      create: (context) => HomeCubit(),
+      child: Scaffold(
+        body: CustomScrollView(
+          slivers: [TrendingNews(), CategoriesList(), TopHeadline()],
+        ),
+      ),
     );
   }
 }
